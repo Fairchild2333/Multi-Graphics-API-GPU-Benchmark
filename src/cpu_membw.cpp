@@ -2277,6 +2277,12 @@ void RunSweep(const CpuMemBwConfig& config, std::ostream& out, CpuMemBwReport& r
         if ((useHelpers && (helpersCount == 0 || helpersCount > 64)) ||
             (foregroundE && !CaptureCpuThreadCounters().available))
             throw std::runtime_error("foreground_efficiency_thread_accounting_unavailable");
+        // On a Mac another program can take a P core for a few seconds, and the
+        // displaced helper lets the E thread move there. Wait and try again;
+        // a sample is still accepted only above the unchanged 99% bound.
+        constexpr unsigned kResidencyTries = 5;
+        const unsigned maxResidencyTries = foregroundE && CpuForegroundEfficiencyIsMacPolicy()
+            ? 6 * kResidencyTries : kResidencyTries;
         CpuPerformanceLoad helpers(helpersCount);
         const std::uint32_t threads = static_cast<std::uint32_t>(plan.cpus.size());
         const std::uint64_t memoryFrom = MemoryBandStart(plan.caches, threads);
@@ -2330,12 +2336,12 @@ void RunSweep(const CpuMemBwConfig& config, std::ostream& out, CpuMemBwReport& r
                         double rate = 0;
                         CpuResidency observed;
                         double measuredSampleSeconds = sampleSeconds;
-                        for (unsigned retry = 0; retry < 5; ++retry) {
+                        for (unsigned retry = 0; retry < maxResidencyTries; ++retry) {
                             // Background work can be descheduled for most of
                             // a short wall-clock window. Extend only rejected
                             // samples so the unchanged 99% CPU-time bound can
                             // be verified despite that scheduling delay.
-                            measuredSampleSeconds = sampleSeconds * (1u << retry);
+                            measuredSampleSeconds = sampleSeconds * (1u << (retry % kResidencyTries));
                             maxSampleMs = std::max(maxSampleMs, measuredSampleSeconds * 1000.0);
                             rate = runner.Sample(kernel, measuredSampleSeconds);
                             observed = runner.residency();
@@ -2347,8 +2353,12 @@ void RunSweep(const CpuMemBwConfig& config, std::ostream& out, CpuMemBwReport& r
                                 << "\tprocess_cpu_ns=" << observed.processCpuNs
                                 << "\tworker_cpu_ns=" << observed.workerCpuNs
                                 << "\tsample_ms=" << measuredSampleSeconds * 1000.0 << '\n' << std::flush;
-                            if (retry == 4) throw std::runtime_error("core_type_residency_not_verified");
+                            if (retry + 1 == maxResidencyTries) throw std::runtime_error("core_type_residency_not_verified");
                             ++residencyRetries;
+                            if (retry % kResidencyTries == kResidencyTries - 1) {
+                                if (CpuStopRequested()) return;
+                                SleepFor(2.0);
+                            }
                         }
                         rates.push_back(rate);
                         if (plan.coreType != CpuCoreType::Automatic) {
