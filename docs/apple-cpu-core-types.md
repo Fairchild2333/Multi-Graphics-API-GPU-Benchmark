@@ -3,8 +3,10 @@
 The existing mixed compute and NEON read/write/copy kernels are unchanged.
 Supported native Apple Silicon macOS and iOS hosts automatically run both performance and
 efficiency single-thread stages. P stages use user-interactive QoS. iOS E compute
-now uses user-initiated QoS with verified P-load helpers; macOS E compute and the
-current P/E memory sweep retain their separately labelled background E policy.
+now uses user-initiated QoS with verified P-load helpers. Since 2026-12-23 macOS
+E compute and the macOS E memory sweep use utility QoS with the same helpers
+(`foreground_utility_with_performance_load`); earlier Mac E results used the
+background policy and stay in their own group.
 All-core computation always uses every logical processor. There is no
 user-facing core-type selector or extra CLI flag; GUI, CLI and suite workers
 share the same runtime-checked default. Other hosts retain their existing
@@ -166,6 +168,30 @@ L1／L2／内存读取为 46.4／31.0／21.9 GB/s。186 个 P/E 点全部通过�
 未公开接口限制与上方算力测试一致。证据：
 [A15 CPU 缓存／内存](../out/test-results/a15-complete-app-20261014/report.md)。
 这套 CPU 分级测量不等于 GPU L2／L3 或 SoC/SLC 独立归属；后者仍未建立。
+
+### Mac 小核改用正常频率（2026-12-23）
+
+背景优先级会压低 Mac 小核频率，而且每次压低的程度不同：M3 Pro 全套测试为
+0.77–0.79 GHz、38.272 MWork/s；M4 Pro 各轮为 1.08–2.53 GHz。这些成绩不能代表
+小核性能，也不能用来比较两台 Mac。
+
+在 M3 Pro（6P+6E，macOS 27.3.1）上试过的调度方式：
+
+| 计分线程 | 大核辅助线程 | 小核 CPU 时间占比 | 结论 |
+|---|---:|---:|---|
+| user-initiated（iPhone 方法） | 6 | 14%–19% | 线程被移到大核，无效 |
+| utility | 0 | 约 0% | 跑在大核，无效 |
+| utility | 5 | 2%–8% | 跑在空出的大核，无效 |
+| utility | 6 | 99.5%–99.8% | 约 2.74 GHz，136.8／137.1 MWork/s，通过 |
+
+因此 Mac 采用 utility 计分线程，辅助线程数等于大核数。计算内核、99% 归属阈值
+和辅助线程校验均未改变。系统繁忙时辅助线程会被挤出大核，校验失败，该项小核成绩
+不保存；测试时应关闭其他程序。系统没有线程级 P/E 计数时仍使用背景策略。
+
+新成绩使用 `_foreground_e_utility_p_load_v1` 和
+`efficiencyPolicy=foreground_utility_with_performance_load`，不与旧背景成绩混排。
+iOS 的调度、版本名和成绩不变。上表的算力试跑只在 M3 Pro 上做过；M4 Pro 需要用
+新方法重测后才能比较小核。
 
 Sources: [Apple QoS guidance](https://developer.apple.com/documentation/apple-silicon/tuning-your-code-s-performance-for-apple-silicon),
 [XNU Recount](https://github.com/apple-oss-distributions/xnu/blob/main/doc/observability/recount.md),

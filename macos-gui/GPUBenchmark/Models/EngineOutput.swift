@@ -353,6 +353,12 @@ struct RunOutput: Sendable {
         return number
     }
 
+    /// The efficiency core ran at a normal clock while helper threads kept the
+    /// performance cores busy. iPhones and Macs use different thread priorities.
+    private static func usesPerformanceLoad(_ policy: String?) -> Bool {
+        policy == "foreground_with_performance_load" || policy == "foreground_utility_with_performance_load"
+    }
+
     /// Reconstruct the data already stored in results.json; never measures or
     /// rewrites it. CPU x values are KiB per thread, GPU data sets are MiB, and
     /// the GPU local-cache curve uses KiB per workgroup.
@@ -367,7 +373,7 @@ struct RunOutput: Sendable {
             }
         }
         output.coreTypeSelection = f["coreType"] ?? "auto"
-        output.memoryEfficiencyForeground = f["efficiencyPolicy"] == "foreground_with_performance_load"
+        output.memoryEfficiencyForeground = usesPerformanceLoad(f["efficiencyPolicy"])
         if f["residencyVerified"] == "1" {
             let bounds = f.filter { $0.key.hasPrefix("residency_single") }.flatMap { item in
                 item.value.split(separator: ",").compactMap { sample -> Double? in
@@ -609,7 +615,7 @@ struct RunOutput: Sendable {
 
         case "CPU_SCHEDULING":
             coreTypeSelection = f["core_type"] ?? "auto"
-            efficiencyForeground = f["efficiency_policy"] == "foreground_with_performance_load"
+            efficiencyForeground = Self.usesPerformanceLoad(f["efficiency_policy"])
             if coreTypeSelection != "auto" {
                 coreLabels[0] = Localization.tr("Performance core", "大核", "性能コア")
                 coreLabels[1] = efficiencyForeground
@@ -669,7 +675,7 @@ struct RunOutput: Sendable {
 
         case "CPUMEM_META":
             coreTypeSelection = f["core_type"] ?? "auto"
-            memoryEfficiencyForeground = f["efficiency_policy"] == "foreground_with_performance_load"
+            memoryEfficiencyForeground = Self.usesPerformanceLoad(f["efficiency_policy"])
             cpuName = f["name"] ?? cpuName
             logicalCount = whole("logical_count") ?? logicalCount
             physicalCount = whole("physical_count") ?? physicalCount

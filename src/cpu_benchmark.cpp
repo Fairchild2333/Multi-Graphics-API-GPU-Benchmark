@@ -1525,7 +1525,7 @@ CpuBenchmarkReport RunCpuBenchmark(const CpuBenchmarkConfig& requestedConfig,
                 << "\tperformance_level=" << cpu.performanceLevel
                 << "\tcore_class=" << cpu.coreClass
                 << "\tcore_type=" << CpuCoreTypeName(result.coreType)
-                << "\tefficiency_policy=" << (result.foregroundEfficiency ? "foreground_with_performance_load" : "background")
+                << "\tefficiency_policy=" << (result.foregroundEfficiency ? CpuForegroundEfficiencyPolicyName() : "background")
                 << "\tresidency_verified=" << (timed.residencyValid ? 1 : 0)
                 << "\trequested_lower_bound=" << (timed.residencyRounds.empty() ? 0.0 :
                     std::min_element(timed.residencyRounds.begin(), timed.residencyRounds.end(),

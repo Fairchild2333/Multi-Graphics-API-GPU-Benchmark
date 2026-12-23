@@ -366,6 +366,17 @@ check.near(typedMemory.memoryResidencyLowerBound ?? 0, 0.997, "core types: resto
 let foregroundMemory = RunOutput.savedMemory(workload: "cpu_membw", api: "CPU", configuration:
     "coreType=both;efficiencyPolicy=foreground_with_performance_load;residencyVerified=1;residency_single_1=4:read:0.999:0;coreClasses=2;class0Name=Performance;class1Name=Efficiency")
 check.expect(foregroundMemory.memoryEfficiencyForeground, "core types: restore foreground E memory policy")
+let macTyped = RunOutput.parse("""
+CPU_SCHEDULING\tcore_type=both\tefficiency_policy=foreground_utility_with_performance_load
+CPU_RESULT\tkind=core\tcore_index=1\tcore_type=efficiency\tvalid=1\tresidency_verified=1\trequested_lower_bound=0.997\tscore=136.8\tunit=MWork/s
+""")
+check.expect(macTyped.efficiencyForeground, "core types: parse the Mac foreground E policy")
+let macMemory = RunOutput.savedMemory(workload: "cpu_membw", api: "CPU", configuration:
+    "coreType=both;efficiencyPolicy=foreground_utility_with_performance_load;residencyVerified=1;residency_single_1=4:read:0.999:0;coreClasses=2;class0Name=Performance;class1Name=Efficiency")
+check.expect(macMemory.memoryEfficiencyForeground, "core types: restore the Mac foreground E memory policy")
+let backgroundMemory = RunOutput.savedMemory(workload: "cpu_membw", api: "CPU", configuration:
+    "coreType=both;efficiencyPolicy=background;residencyVerified=1;residency_single_1=4:read:0.999:0;coreClasses=2;class0Name=Performance;class1Name=Efficiency")
+check.expect(!backgroundMemory.memoryEfficiencyForeground, "core types: keep the background E memory label")
 check.equal(typedMemory.classes.map { $0.name }, ["Performance", "Efficiency"], "core types: restore both class names")
 let distinctCaches = RunOutput.savedMemory(workload: "cpu_membw", api: "CPU", configuration:
     "coreType=both;coreClasses=2;class0Name=Performance;class1Name=Efficiency;class0CacheL1KiB=128;class1CacheL1KiB=64;single_L1_read=130;single_1_L1_read=30")

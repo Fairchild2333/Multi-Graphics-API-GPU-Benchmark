@@ -59,14 +59,27 @@ inline bool CpuRequiresDirectTypeAccounting() {
     return false;
 #endif
 }
+// macOS moves a user-initiated thread onto the P cores even while helpers keep
+// them busy (14-19% E time on an M3 Pro), so its measured E thread uses
+// utility QoS together with the helpers. iPhones keep user-initiated.
+inline bool CpuForegroundEfficiencyIsMacPolicy() {
+#if defined(__APPLE__) && !TARGET_OS_IPHONE && defined(__aarch64__)
+    return true;
+#else
+    return false;
+#endif
+}
 inline const char* CpuForegroundEfficiencySchedulingName() {
-    return CpuRequiresDirectTypeAccounting() ? "utility" : "user_initiated";
+    return CpuForegroundEfficiencyIsMacPolicy() || CpuRequiresDirectTypeAccounting()
+        ? "utility" : "user_initiated";
 }
 inline const char* CpuForegroundEfficiencyPolicyName() {
+    if (CpuForegroundEfficiencyIsMacPolicy()) return "foreground_utility_with_performance_load";
     return CpuRequiresDirectTypeAccounting() ? "foreground_utility_without_helpers"
                                             : "foreground_with_performance_load";
 }
 inline const char* CpuForegroundEfficiencyVersionSuffix() {
+    if (CpuForegroundEfficiencyIsMacPolicy()) return "_foreground_e_utility_p_load_v1";
     return CpuRequiresDirectTypeAccounting() ? "_foreground_e_utility_v1" : "_foreground_e_p_load_v1";
 }
 inline bool CpuCoreTypeSchedulingSupported() {
@@ -124,7 +137,8 @@ public:
             old_ = qos_class_self();
             applied_ = pthread_set_qos_class_self_np(type == CpuCoreType::Performance
                 ? QOS_CLASS_USER_INTERACTIVE : foregroundEfficiency
-                    ? (CpuRequiresDirectTypeAccounting() ? QOS_CLASS_UTILITY : QOS_CLASS_USER_INITIATED)
+                    ? (CpuForegroundEfficiencyIsMacPolicy() || CpuRequiresDirectTypeAccounting()
+                        ? QOS_CLASS_UTILITY : QOS_CLASS_USER_INITIATED)
                     : QOS_CLASS_BACKGROUND, 0) == 0;
             changed_ = applied_;
         }
@@ -303,7 +317,8 @@ inline CpuResidency EvaluateCpuThreadCounters(const CpuThreadCounters& before,
 }
 
 inline bool DefaultCpuEfficiencyForeground() {
-#if defined(__APPLE__) && TARGET_OS_IPHONE && !TARGET_OS_WATCH && !TARGET_OS_SIMULATOR && defined(__aarch64__)
+    // Without per-thread P/E counters the background policy remains in use.
+#if defined(__APPLE__) && !TARGET_OS_WATCH && !TARGET_OS_SIMULATOR && defined(__aarch64__)
     return CaptureCpuThreadCounters().available;
 #else
     return false;
