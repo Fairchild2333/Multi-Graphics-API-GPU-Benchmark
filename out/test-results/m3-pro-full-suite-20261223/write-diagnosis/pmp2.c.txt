@@ -1,0 +1,12 @@
+#include <CoreFoundation/CoreFoundation.h>
+#include <dlfcn.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+#include <time.h>
+typedef const void*R;
+int main(int ac,char**av){void*h=dlopen("/usr/lib/libIOReport.dylib",RTLD_NOW);
+CFDictionaryRef(*grp)(CFStringRef,CFStringRef,uint64_t,uint64_t,uint64_t)=dlsym(h,"IOReportCopyChannelsInGroup");R(*subs)(void*,CFMutableDictionaryRef,CFMutableDictionaryRef*,uint64_t,CFTypeRef)=dlsym(h,"IOReportCreateSubscription");CFDictionaryRef(*samp)(R,CFMutableDictionaryRef,CFTypeRef)=dlsym(h,"IOReportCreateSamples");CFDictionaryRef(*delta)(CFDictionaryRef,CFDictionaryRef,CFTypeRef)=dlsym(h,"IOReportCreateSamplesDelta");CFStringRef(*nm)(CFDictionaryRef)=dlsym(h,"IOReportChannelGetChannelName");int(*sc)(CFDictionaryRef)=dlsym(h,"IOReportStateGetCount");CFStringRef(*sn)(CFDictionaryRef,int)=dlsym(h,"IOReportStateGetNameForIndex");int64_t(*sr)(CFDictionaryRef,int)=dlsym(h,"IOReportStateGetResidency");int64_t(*val)(CFDictionaryRef,int)=dlsym(h,"IOReportSimpleGetIntegerValue");
+CFStringRef g=CFStringCreateWithCString(0,av[1],kCFStringEncodingUTF8),s=strcmp(av[2],"-")?CFStringCreateWithCString(0,av[2],kCFStringEncodingUTF8):NULL;CFDictionaryRef c=grp(g,s,0,0,0);if(!c){puts("no channels");return 1;}CFMutableDictionaryRef m=CFDictionaryCreateMutableCopy(0,0,c),o=0;R su=subs(0,m,&o,0,0);if(!su){puts("subscribe refused");return 1;}
+int ms=atoi(av[3]),n=atoi(av[4]);const char*f=ac>5?av[5]:"";CFDictionaryRef a=samp(su,o?o:m,0);for(int k=0;k<n;k++){usleep(ms*1000);if(ac>6)printf("@%.4f\n",clock_gettime_nsec_np(CLOCK_UPTIME_RAW)/1e9);CFDictionaryRef b=samp(su,o?o:m,0),d=delta(a,b,0);a=b;CFArrayRef x=CFDictionaryGetValue(d,CFSTR("IOReportChannels"));for(CFIndex i=0;x&&i<CFArrayGetCount(x);++i){CFDictionaryRef e=CFArrayGetValueAtIndex(x,i);char q[128]="";if(nm(e))CFStringGetCString(nm(e),q,128,kCFStringEncodingUTF8);if(!strstr(q,f))continue;int z=sc(e);if(z>0){double t=0;for(int j=0;j<z;j++)t+=sr(e,j);if(t<=0)continue;printf("%s:",q);for(int j=0;j<z;j++){double p=100.0*sr(e,j)/t;if(p>=3){char w[64]="";if(sn(e,j))CFStringGetCString(sn(e,j),w,64,kCFStringEncodingUTF8);printf(" %s=%.0f%%",w,p);}}puts("");}else{long long v=val(e,0);if(v)printf("%s=%lld\n",q,v);}}puts("--");fflush(stdout);}}

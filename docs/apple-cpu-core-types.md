@@ -205,6 +205,32 @@ Sources: [Apple QoS guidance](https://developer.apple.com/documentation/apple-si
 [public task structure](https://developer.apple.com/documentation/kernel/task_power_info_v2_data_t),
 [XNU task power accounting](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/kern/task.c).
 
+## Mac 全核写入忽高忽低（2026-12-23，M3 Pro）
+
+两轮全套的全核内存写入为 84.2 和 65.7 GB/s，读取和复制稳定。独立小程序（12 线程、
+每线程 64 MiB、相同写入循环）复现了该现象，并每 20 ms 读取系统的内存时钟请求档位
+（IOReport `PMP / DCS Floor`，F5 最高）：
+
+| 情况 | 时钟档位 | 写入中位数 GB/s |
+|---|---|---:|
+| 纯写入，约 F4 的时段 | F4 | 65.8 |
+| 纯写入，约 F5 的时段 | F5 | 86.2 |
+| 1 个线程只空转（对照） | 平均 F4.3 | 66.3 |
+| 1 个线程做 0.2 GB/s 零散读取 | F5 | 86.3 |
+| 1 个线程全速读取，约 7 GB/s | F5 | 103.8 |
+
+纯写入时系统会调低内存时钟，写入随之降到约 66 GB/s；极少量读取就能让档位保持在 F5。
+读取刚结束后的约 0.14 秒内，写入仍有约 105 GB/s，而引擎先测读取再测写入，所以曲线中会
+混入高低两种值。
+
+- 测法不变：约 66 GB/s 是持续纯写入时真实会出现的速度，混入读取会改变测试内容。
+- 引用时写范围：约 66 GB/s，时钟在高档时约 86–104 GB/s。不要引用单个数值。
+- 总分取全核读取，不受影响。大核单线程写入也有类似波动，没有单独诊断。
+- 未查明：同为 F5 时 86 与 104 的差别。档位是请求级别，不是实测频率。M4 Pro 未验证。
+
+数据和小程序见
+[write-diagnosis](../out/test-results/m3-pro-full-suite-20261223/write-diagnosis/README.md)。
+
 ## Virtual-memory coverage
 
 The completed page test times first writes to fresh OS pages (first-touch page

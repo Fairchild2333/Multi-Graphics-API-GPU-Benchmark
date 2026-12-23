@@ -1,0 +1,254 @@
+CPU_META	workload_version=cpu_mixed_v1_scheduler_managed_kept_branch	name=Apple M3 Pro	logical_count=12	physical_count=12	topology_source=AppleSchedulerManagedEstimate	affinity_capability=scheduler_managed
+CPU_TOPOLOGY	core_index=0	group=0	logical_index=0	physical_core=0	smt_index=0	smt_width=1	cpu_set_id=0	efficiency_class=-1	performance_level=-1	core_class=Unclassified	classification_source=unavailable	parked=0
+CPU_TOPOLOGY	core_index=1	group=0	logical_index=1	physical_core=1	smt_index=0	smt_width=1	cpu_set_id=0	efficiency_class=-1	performance_level=-1	core_class=Unclassified	classification_source=unavailable	parked=0
+CPU_TOPOLOGY	core_index=2	group=0	logical_index=2	physical_core=2	smt_index=0	smt_width=1	cpu_set_id=0	efficiency_class=-1	performance_level=-1	core_class=Unclassified	classification_source=unavailable	parked=0
+CPU_TOPOLOGY	core_index=3	group=0	logical_index=3	physical_core=3	smt_index=0	smt_width=1	cpu_set_id=0	efficiency_class=-1	performance_level=-1	core_class=Unclassified	classification_source=unavailable	parked=0
+CPU_TOPOLOGY	core_index=4	group=0	logical_index=4	physical_core=4	smt_index=0	smt_width=1	cpu_set_id=0	efficiency_class=-1	performance_level=-1	core_class=Unclassified	classification_source=unavailable	parked=0
+CPU_TOPOLOGY	core_index=5	group=0	logical_index=5	physical_core=5	smt_index=0	smt_width=1	cpu_set_id=0	efficiency_class=-1	performance_level=-1	core_class=Unclassified	classification_source=unavailable	parked=0
+CPU_TOPOLOGY	core_index=6	group=0	logical_index=6	physical_core=6	smt_index=0	smt_width=1	cpu_set_id=0	efficiency_class=-1	performance_level=-1	core_class=Unclassified	classification_source=unavailable	parked=0
+CPU_TOPOLOGY	core_index=7	group=0	logical_index=7	physical_core=7	smt_index=0	smt_width=1	cpu_set_id=0	efficiency_class=-1	performance_level=-1	core_class=Unclassified	classification_source=unavailable	parked=0
+CPU_TOPOLOGY	core_index=8	group=0	logical_index=8	physical_core=8	smt_index=0	smt_width=1	cpu_set_id=0	efficiency_class=-1	performance_level=-1	core_class=Unclassified	classification_source=unavailable	parked=0
+CPU_TOPOLOGY	core_index=9	group=0	logical_index=9	physical_core=9	smt_index=0	smt_width=1	cpu_set_id=0	efficiency_class=-1	performance_level=-1	core_class=Unclassified	classification_source=unavailable	parked=0
+CPU_TOPOLOGY	core_index=10	group=0	logical_index=10	physical_core=10	smt_index=0	smt_width=1	cpu_set_id=0	efficiency_class=-1	performance_level=-1	core_class=Unclassified	classification_source=unavailable	parked=0
+CPU_TOPOLOGY	core_index=11	group=0	logical_index=11	physical_core=11	smt_index=0	smt_width=1	cpu_set_id=0	efficiency_class=-1	performance_level=-1	core_class=Unclassified	classification_source=unavailable	parked=0
+CPU_TYPE_CAPS	verified_scheduling=1	performance_count=6	efficiency_count=6	residency_method=process_accounting_thread_clock_bound
+CPU_SCHEDULING	core_type=both	efficiency_policy=foreground_with_performance_load	residency_threshold=0.99	scope=single_thread_stages
+
+--- Native CPU mixed benchmark ---
+CPU: Apple M3 Pro
+Topology: AppleSchedulerManagedEstimate, affinity: scheduler_managed
+Workload: cpu_mixed_v1_scheduler_managed_kept_branch, 3 rounds, median aggregation (the requested measurement time is split across rounds).
+Score contract: formal (formal = 15.0 s measurement, 0.2 s warm-up, 3 rounds).
+Each score is million mixed integer/branch/FP32/FP64 work units per second.
+The checksum is a dead-code-elimination sink, not a correctness oracle.
+CPU_PROGRESS	mode=per_core	phase=warmup	core_index=0	core_count=2	core_fraction=0.000000	overall_fraction=0.000000	elapsed=0.000010	round_index=-1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.000001	overall_fraction=0.000000	elapsed=0.000010	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.016900	overall_fraction=0.008450	elapsed=0.253493	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.033851	overall_fraction=0.016925	elapsed=0.507763	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.050728	overall_fraction=0.025364	elapsed=0.760917	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.067455	overall_fraction=0.033727	elapsed=1.011823	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.084456	overall_fraction=0.042228	elapsed=1.266833	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.101343	overall_fraction=0.050672	elapsed=1.520149	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.118203	overall_fraction=0.059102	elapsed=1.773049	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.135204	overall_fraction=0.067602	elapsed=2.028063	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.152116	overall_fraction=0.076058	elapsed=2.281746	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.169117	overall_fraction=0.084559	elapsed=2.536759	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.186118	overall_fraction=0.093059	elapsed=2.791770	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.203010	overall_fraction=0.101505	elapsed=3.045153	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.219813	overall_fraction=0.109906	elapsed=3.297193	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.236814	overall_fraction=0.118407	elapsed=3.552203	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.253565	overall_fraction=0.126783	elapsed=3.803482	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.270566	overall_fraction=0.135283	elapsed=4.058492	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.287567	overall_fraction=0.143783	elapsed=4.313501	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.304567	overall_fraction=0.152284	elapsed=4.568506	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.321568	overall_fraction=0.160784	elapsed=4.823517	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.333334	overall_fraction=0.166667	elapsed=5.000009	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.350335	overall_fraction=0.175167	elapsed=5.255019	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.367335	overall_fraction=0.183668	elapsed=5.510031	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.384119	overall_fraction=0.192060	elapsed=5.761786	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.401120	overall_fraction=0.200560	elapsed=6.016797	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.417946	overall_fraction=0.208973	elapsed=6.269197	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.434675	overall_fraction=0.217337	elapsed=6.520120	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.451675	overall_fraction=0.225838	elapsed=6.775128	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.468676	overall_fraction=0.234338	elapsed=7.030135	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.485676	overall_fraction=0.242838	elapsed=7.285144	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.502677	overall_fraction=0.251338	elapsed=7.540153	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.519674	overall_fraction=0.259837	elapsed=7.795110	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.536675	overall_fraction=0.268337	elapsed=8.050119	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.553675	overall_fraction=0.276838	elapsed=8.305128	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.570676	overall_fraction=0.285338	elapsed=8.560135	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.587364	overall_fraction=0.293682	elapsed=8.810465	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.604119	overall_fraction=0.302059	elapsed=9.061780	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.621119	overall_fraction=0.310560	elapsed=9.316789	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.638007	overall_fraction=0.319004	elapsed=9.570113	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.655008	overall_fraction=0.327504	elapsed=9.825122	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.666668	overall_fraction=0.333334	elapsed=10.000016	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.683668	overall_fraction=0.341834	elapsed=10.255024	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.700669	overall_fraction=0.350334	elapsed=10.510029	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.717450	overall_fraction=0.358725	elapsed=10.761750	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.734450	overall_fraction=0.367225	elapsed=11.016757	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.751346	overall_fraction=0.375673	elapsed=11.270196	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.768347	overall_fraction=0.384174	elapsed=11.525206	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.785228	overall_fraction=0.392614	elapsed=11.778418	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.802229	overall_fraction=0.401114	elapsed=12.033428	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.819172	overall_fraction=0.409586	elapsed=12.287586	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.835998	overall_fraction=0.417999	elapsed=12.539977	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.852999	overall_fraction=0.426500	elapsed=12.794991	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.869672	overall_fraction=0.434836	elapsed=13.045082	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.886673	overall_fraction=0.443336	elapsed=13.300092	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.903674	overall_fraction=0.451837	elapsed=13.555106	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.920674	overall_fraction=0.460337	elapsed=13.810117	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.937664	overall_fraction=0.468832	elapsed=14.064957	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.954664	overall_fraction=0.477332	elapsed=14.319966	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.971665	overall_fraction=0.485833	elapsed=14.574979	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=0	core_count=2	core_fraction=0.988634	overall_fraction=0.494317	elapsed=14.829513	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=complete	core_index=0	core_count=2	core_fraction=1.000000	overall_fraction=0.500000	elapsed=15.000000	round_index=0	round_count=3
+CPU_RESIDENCY	core_type=performance	method=process_accounting_thread_clock_bound	round=1	p_fraction=1.000000	requested_lower_bound=0.999977	effective_ghz=3.758771	worker_cpu_seconds=4.999992	process_cpu_seconds=5.000841	verified=1	retries=0
+CPU_RESIDENCY	core_type=performance	method=process_accounting_thread_clock_bound	round=2	p_fraction=1.000000	requested_lower_bound=0.999979	effective_ghz=3.762457	worker_cpu_seconds=5.000011	process_cpu_seconds=5.000743	verified=1	retries=0
+CPU_RESIDENCY	core_type=performance	method=process_accounting_thread_clock_bound	round=3	p_fraction=0.999950	requested_lower_bound=0.999928	effective_ghz=3.746736	worker_cpu_seconds=4.999550	process_cpu_seconds=5.000399	verified=1	retries=0
+Performance core type (QoS, verified CPU time; no numbered-core binding) score: 192.13 MWork/s
+CPU_RESULT	kind=core	mode=per_core	workload_version=cpu_mixed_v1_scheduler_managed_kept_branch	score_contract=formal	aggregation=median	core_index=0	core_count=12	group=0	logical_index=-1	physical_core=-1	smt_index=0	smt_width=1	efficiency_class=-1	performance_level=0	core_class=Performance	core_type=performance	efficiency_policy=background	residency_verified=1	requested_lower_bound=0.999928	classification_source=qos_verified_cpu_time_bound	affinity=scheduler_managed	valid=1	score=192.132667	unit=MWork/s	seconds=5.000001	requested_seconds=15.000000	round_count=3	median_round=1	checksum=195ff1c480877eea	checksum_role=dce_sink
+CPU_PROGRESS	mode=per_core	phase=warmup	core_index=1	core_count=2	core_fraction=0.000000	overall_fraction=0.500000	elapsed=0.000000	round_index=-1	round_count=3
+CPU_PLACEMENT_HELPER	index=0	requested_lower_bound=0.837865813	performance_fraction=0.837866934	worker_cpu_seconds=44.576517583	effective_ghz=3.575978245	verified=0
+CPU_PLACEMENT_HELPER	index=1	requested_lower_bound=0.836826605	performance_fraction=0.836827726	worker_cpu_seconds=44.587176708	effective_ghz=3.575974561	verified=0
+CPU_PLACEMENT_HELPER	index=2	requested_lower_bound=0.836334262	performance_fraction=0.836335383	worker_cpu_seconds=44.592635874	effective_ghz=3.575982893	verified=0
+CPU_PLACEMENT_HELPER	index=3	requested_lower_bound=0.842250740	performance_fraction=0.842251862	worker_cpu_seconds=44.583127124	effective_ghz=3.575982663	verified=0
+CPU_PLACEMENT_HELPER	index=4	requested_lower_bound=0.832161606	performance_fraction=0.832162727	worker_cpu_seconds=44.589632332	effective_ghz=3.575982555	verified=0
+CPU_PLACEMENT_HELPER	index=5	requested_lower_bound=0.834703499	performance_fraction=0.834704620	worker_cpu_seconds=44.589716999	effective_ghz=3.575979863	verified=0
+CPU_PROGRESS	mode=per_core	phase=warmup	core_index=1	core_count=2	core_fraction=0.000000	overall_fraction=0.500000	elapsed=0.000010	round_index=-1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.000001	overall_fraction=0.500001	elapsed=0.000016	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.021249	overall_fraction=0.510625	elapsed=0.318738	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.043887	overall_fraction=0.521943	elapsed=0.658299	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.063218	overall_fraction=0.531609	elapsed=0.948276	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.084488	overall_fraction=0.542244	elapsed=1.267325	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.103549	overall_fraction=0.551774	elapsed=1.553228	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.126700	overall_fraction=0.563350	elapsed=1.900500	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.147234	overall_fraction=0.573617	elapsed=2.208508	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.165613	overall_fraction=0.582807	elapsed=2.484198	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.187360	overall_fraction=0.593680	elapsed=2.810404	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.209027	overall_fraction=0.604513	elapsed=3.135401	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.232228	overall_fraction=0.616114	elapsed=3.483414	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.250002	overall_fraction=0.625001	elapsed=3.750030	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.273099	overall_fraction=0.636549	elapsed=4.096478	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.290456	overall_fraction=0.645228	elapsed=4.356836	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.309473	overall_fraction=0.654737	elapsed=4.642101	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.328763	overall_fraction=0.664381	elapsed=4.931441	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.012219	overall_fraction=0.506110	elapsed=0.183286	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.030731	overall_fraction=0.515365	elapsed=0.460961	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.047874	overall_fraction=0.523937	elapsed=0.718104	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.068416	overall_fraction=0.534208	elapsed=1.026240	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.086866	overall_fraction=0.543433	elapsed=1.302985	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.104563	overall_fraction=0.552281	elapsed=1.568445	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.121652	overall_fraction=0.560826	elapsed=1.824777	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.143963	overall_fraction=0.571982	elapsed=2.159447	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.166475	overall_fraction=0.583238	elapsed=2.497131	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.189282	overall_fraction=0.594641	elapsed=2.839227	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.209035	overall_fraction=0.604517	elapsed=3.135520	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.232153	overall_fraction=0.616077	elapsed=3.482296	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.249660	overall_fraction=0.624830	elapsed=3.744895	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.270339	overall_fraction=0.635170	elapsed=4.055091	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.291004	overall_fraction=0.645502	elapsed=4.365067	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.314101	overall_fraction=0.657051	elapsed=4.711517	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.000001	overall_fraction=0.500001	elapsed=0.000017	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.018930	overall_fraction=0.509465	elapsed=0.283943	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.039490	overall_fraction=0.519745	elapsed=0.592350	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.056466	overall_fraction=0.528233	elapsed=0.846991	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.079338	overall_fraction=0.539669	elapsed=1.190077	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.096939	overall_fraction=0.548470	elapsed=1.454090	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.114342	overall_fraction=0.557171	elapsed=1.715131	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.134022	overall_fraction=0.567011	elapsed=2.010329	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.154370	overall_fraction=0.577185	elapsed=2.315546	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.176851	overall_fraction=0.588426	elapsed=2.652769	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.200160	overall_fraction=0.600080	elapsed=3.002405	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.218737	overall_fraction=0.609368	elapsed=3.281052	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.240804	overall_fraction=0.620402	elapsed=3.612062	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.263241	overall_fraction=0.631620	elapsed=3.948611	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.284125	overall_fraction=0.642063	elapsed=4.261876	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.305364	overall_fraction=0.652682	elapsed=4.580460	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.327274	overall_fraction=0.663637	elapsed=4.909108	round_index=0	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.333334	overall_fraction=0.666667	elapsed=5.000014	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.352006	overall_fraction=0.676003	elapsed=5.280085	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.369608	overall_fraction=0.684804	elapsed=5.544115	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.392094	overall_fraction=0.696047	elapsed=5.881411	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.410708	overall_fraction=0.705354	elapsed=6.160624	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.430324	overall_fraction=0.715162	elapsed=6.454867	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.449639	overall_fraction=0.724819	elapsed=6.744583	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.468417	overall_fraction=0.734208	elapsed=7.026248	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.486502	overall_fraction=0.743251	elapsed=7.297529	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.508537	overall_fraction=0.754268	elapsed=7.628052	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.529495	overall_fraction=0.764747	elapsed=7.942420	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.550673	overall_fraction=0.775336	elapsed=8.260088	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.571921	overall_fraction=0.785960	elapsed=8.578814	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.594935	overall_fraction=0.797467	elapsed=8.924023	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.617412	overall_fraction=0.808706	elapsed=9.261186	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.637358	overall_fraction=0.818679	elapsed=9.560368	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.654638	overall_fraction=0.827319	elapsed=9.819567	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.343206	overall_fraction=0.671603	elapsed=5.148095	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.365678	overall_fraction=0.682839	elapsed=5.485166	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.387652	overall_fraction=0.693826	elapsed=5.814784	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.408077	overall_fraction=0.704039	elapsed=6.121162	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.430761	overall_fraction=0.715380	elapsed=6.461411	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.453146	overall_fraction=0.726573	elapsed=6.797195	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.472437	overall_fraction=0.736219	elapsed=7.086559	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.494016	overall_fraction=0.747008	elapsed=7.410234	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.514797	overall_fraction=0.757399	elapsed=7.721960	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.533481	overall_fraction=0.766740	elapsed=8.002208	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.555761	overall_fraction=0.777881	elapsed=8.336422	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.578642	overall_fraction=0.789321	elapsed=8.679633	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.596942	overall_fraction=0.798471	elapsed=8.954135	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.619506	overall_fraction=0.809753	elapsed=9.292587	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.639091	overall_fraction=0.819545	elapsed=9.586362	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.656117	overall_fraction=0.828058	elapsed=9.841753	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.345598	overall_fraction=0.672799	elapsed=5.183971	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.368727	overall_fraction=0.684363	elapsed=5.530900	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.391241	overall_fraction=0.695620	elapsed=5.868611	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.411124	overall_fraction=0.705562	elapsed=6.166856	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.432222	overall_fraction=0.716111	elapsed=6.483324	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.455393	overall_fraction=0.727697	elapsed=6.830897	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.478715	overall_fraction=0.739357	elapsed=7.180719	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.499932	overall_fraction=0.749966	elapsed=7.498974	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.521157	overall_fraction=0.760578	elapsed=7.817348	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.544282	overall_fraction=0.772141	elapsed=8.164230	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.561467	overall_fraction=0.780734	elapsed=8.422008	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.584757	overall_fraction=0.792378	elapsed=8.771353	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.607148	overall_fraction=0.803574	elapsed=9.107219	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.629780	overall_fraction=0.814890	elapsed=9.446702	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.652926	overall_fraction=0.826463	elapsed=9.793890	round_index=1	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.666668	overall_fraction=0.833334	elapsed=10.000019	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.689912	overall_fraction=0.844956	elapsed=10.348675	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.711502	overall_fraction=0.855751	elapsed=10.672530	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.734241	overall_fraction=0.867120	elapsed=11.013611	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.752478	overall_fraction=0.876239	elapsed=11.287172	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.769184	overall_fraction=0.884592	elapsed=11.537762	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.791735	overall_fraction=0.895868	elapsed=11.876026	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.808859	overall_fraction=0.904430	elapsed=12.132892	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.832113	overall_fraction=0.916057	elapsed=12.481695	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.850663	overall_fraction=0.925331	elapsed=12.759941	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.867478	overall_fraction=0.933739	elapsed=13.012173	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.889837	overall_fraction=0.944918	elapsed=13.347549	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.911437	overall_fraction=0.955719	elapsed=13.671562	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.929606	overall_fraction=0.964803	elapsed=13.944083	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.949299	overall_fraction=0.974649	elapsed=14.239483	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.972612	overall_fraction=0.986306	elapsed=14.589186	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.994255	overall_fraction=0.997127	elapsed=14.913822	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.681667	overall_fraction=0.840834	elapsed=10.225011	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.699806	overall_fraction=0.849903	elapsed=10.497086	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.721029	overall_fraction=0.860515	elapsed=10.815436	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.741497	overall_fraction=0.870749	elapsed=11.122457	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.764257	overall_fraction=0.882129	elapsed=11.463861	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.787291	overall_fraction=0.893645	elapsed=11.809358	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.809886	overall_fraction=0.904943	elapsed=12.148285	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.827456	overall_fraction=0.913728	elapsed=12.411843	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.850791	overall_fraction=0.925396	elapsed=12.761866	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.874126	overall_fraction=0.937063	elapsed=13.111887	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.893360	overall_fraction=0.946680	elapsed=13.400406	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.913841	overall_fraction=0.956920	elapsed=13.707612	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.937050	overall_fraction=0.968525	elapsed=14.055745	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.958491	overall_fraction=0.979245	elapsed=14.377360	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.980829	overall_fraction=0.990414	elapsed=14.712429	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.666667	overall_fraction=0.833334	elapsed=10.000011	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.686139	overall_fraction=0.843069	elapsed=10.292080	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.708689	overall_fraction=0.854345	elapsed=10.630341	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.730824	overall_fraction=0.865412	elapsed=10.962364	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.748958	overall_fraction=0.874479	elapsed=11.234369	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.768905	overall_fraction=0.884452	elapsed=11.533572	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.791522	overall_fraction=0.895761	elapsed=11.872826	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.812882	overall_fraction=0.906441	elapsed=12.193223	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.833019	overall_fraction=0.916510	elapsed=12.495291	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.851626	overall_fraction=0.925813	elapsed=12.774383	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.870082	overall_fraction=0.935041	elapsed=13.051228	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.889078	overall_fraction=0.944539	elapsed=13.336177	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.907137	overall_fraction=0.953569	elapsed=13.607059	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.930153	overall_fraction=0.965076	elapsed=13.952292	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.947961	overall_fraction=0.973980	elapsed=14.219412	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.966186	overall_fraction=0.983093	elapsed=14.492789	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=measure	core_index=1	core_count=2	core_fraction=0.986824	overall_fraction=0.993412	elapsed=14.802356	round_index=2	round_count=3
+CPU_PROGRESS	mode=per_core	phase=complete	core_index=1	core_count=2	core_fraction=1.000000	overall_fraction=1.000000	elapsed=15.000000	round_index=2	round_count=3
+CPU_RESIDENCY	core_type=efficiency	method=thread_selfcounts_perf_level_spi	round=1	p_fraction=0.806334	requested_lower_bound=0.193656	effective_ghz=2.683829	worker_cpu_seconds=4.747257	process_cpu_seconds=0.000000	verified=0	retries=6
+CPU_RESIDENCY	core_type=efficiency	method=thread_selfcounts_perf_level_spi	round=2	p_fraction=0.857788	requested_lower_bound=0.142202	effective_ghz=2.709976	worker_cpu_seconds=4.975621	process_cpu_seconds=0.000000	verified=0	retries=6
+CPU_RESIDENCY	core_type=efficiency	method=thread_selfcounts_perf_level_spi	round=3	p_fraction=0.841674	requested_lower_bound=0.158316	effective_ghz=2.709644	worker_cpu_seconds=4.972329	process_cpu_seconds=0.000000	verified=0	retries=6
+Efficiency core type (QoS, verified CPU time; no numbered-core binding) score: 173.86 MWork/s [INVALID: placement contract not met]
+CPU_RESULT	kind=core	mode=per_core	workload_version=cpu_mixed_v1_scheduler_managed_kept_branch	score_contract=formal	aggregation=median	core_index=1	core_count=12	group=0	logical_index=-1	physical_core=-1	smt_index=0	smt_width=1	efficiency_class=-1	performance_level=1	core_class=Efficiency	core_type=efficiency	efficiency_policy=foreground_with_performance_load	residency_verified=0	requested_lower_bound=0.142202	classification_source=thread_perf_level_counters_spi	affinity=scheduler_managed	valid=0	score=173.863126	unit=MWork/s	seconds=5.000017	requested_seconds=15.000000	round_count=3	median_round=3	checksum=2c5a110904548009	checksum_role=dce_sink
+CPU_RESULT	kind=class_summary	completed=1	invalid_count=1	valid=0	core_type=both
+CPU benchmark did not meet its affinity/completion contract; see CPU_ERROR and valid=0 records above.
+[Results] Saved CPU single-thread summary as 20261223-115510-087-cpu-single-performance -> /private/tmp/claude-502/s/704309732807/scratchpad/etrial/run/data/results/results.json

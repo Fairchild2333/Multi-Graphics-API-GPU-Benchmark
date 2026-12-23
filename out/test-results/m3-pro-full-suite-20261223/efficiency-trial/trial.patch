@@ -1,0 +1,20 @@
+--- /Users/fairchild/Documents/Multi-Graphics-API-GPU-Benchmark/src/cpu_scheduling.h	2026-12-22 15:06:27
++++ /private/tmp/claude-502/s/704309732807/scratchpad/etrial/src/src/cpu_scheduling.h	2026-12-23 11:56:20
+@@ -124,7 +124,7 @@
+             old_ = qos_class_self();
+             applied_ = pthread_set_qos_class_self_np(type == CpuCoreType::Performance
+                 ? QOS_CLASS_USER_INTERACTIVE : foregroundEfficiency
+-                    ? (CpuRequiresDirectTypeAccounting() ? QOS_CLASS_UTILITY : QOS_CLASS_USER_INITIATED)
++                    ? (CpuRequiresDirectTypeAccounting() ? QOS_CLASS_UTILITY : QOS_CLASS_UTILITY)
+                     : QOS_CLASS_BACKGROUND, 0) == 0;
+             changed_ = applied_;
+         }
+@@ -303,7 +303,7 @@
+ }
+ 
+ inline bool DefaultCpuEfficiencyForeground() {
+-#if defined(__APPLE__) && TARGET_OS_IPHONE && !TARGET_OS_WATCH && !TARGET_OS_SIMULATOR && defined(__aarch64__)
++#if defined(__APPLE__) && !TARGET_OS_WATCH && !TARGET_OS_SIMULATOR && defined(__aarch64__)
+     return CaptureCpuThreadCounters().available;
+ #else
+     return false;

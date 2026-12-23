@@ -1,0 +1,43 @@
+id,api,test,score,unit,throttle_pct,latest,m4pro_id,m4pro_score,ratio_pct,workload_version
+20261223-113645-510,Vulkan,粒子 65K，窗口,4.965,GB/s,-41.7,0,,,,stream_v1_fixed_coverage_v2_sync_timing_moltenvk_viewport1280x720_v1
+20261223-113700-800,Vulkan,粒子 1M，窗口,50.44,GB/s,-0.2,1,20261017-001240-532,127.526,39.6,stream_v1_fixed_coverage_v2_sync_timing_moltenvk_viewport1280x720_v1
+20261223-113716-090,Vulkan,粒子 4M，窗口,56.336,GB/s,0.31,1,,,,stream_v1_fixed_coverage_v2_sync_timing_moltenvk_viewport1280x720_v1
+20261223-113731-624,Vulkan,粒子 16M，窗口,57.032,GB/s,-0.3,1,,,,stream_v1_fixed_coverage_v2_sync_timing_moltenvk_viewport1280x720_v1
+20261223-113746-868,Vulkan,粒子 65K，无窗口,17.725,GB/s,-3.74,1,,,,stream_v1_sync_timing_moltenvk
+20261223-113802-031,Vulkan,粒子 1M，无窗口,48.237,GB/s,0.52,1,20261017-001024-770,111.462,43.3,stream_v1_sync_timing_moltenvk
+20261223-113817-229,Vulkan,粒子 4M，无窗口,57.304,GB/s,-0.03,1,,,,stream_v1_sync_timing_moltenvk
+20261223-113832-592,Vulkan,粒子 16M，无窗口,59.995,GB/s,-0.74,1,20261017-001110-110,146.072,41.1,stream_v1_sync_timing_moltenvk
+20261223-113848-003,Vulkan,GPU Burn 16 步,4.789,Gpix-step/s,0.13,1,,,,gpu_burn_v3_fixed_steps_16_kaleidoscope_single_frame_timing_v2_moltenvk_viewport1280x720_v1
+20261223-113903-356,Vulkan,GPU Burn 64 步,5.303,Gpix-step/s,-0.09,1,,,,gpu_burn_v3_fixed_steps_64_kaleidoscope_single_frame_timing_v2_moltenvk_viewport1280x720_v1
+20261223-113919-165,Vulkan,GPU Burn 256 步,5.438,Gpix-step/s,-0.25,1,20261014-035419-736,7.102,76.6,gpu_burn_v3_fixed_steps_256_kaleidoscope_single_frame_timing_v2_moltenvk_viewport1280x720_v1
+20261223-113936-565,Vulkan,流体,53.902,MParticle-step/s,0.0,1,20261013-183413-702,67.361,80.0,cinematic_liquid_v2_physical_scene_v8_moltenvk_viewport1280x720_v1
+20261223-114043-218-membw,Vulkan,显存读取,136.387,GB/s,0.0,1,20261017-003510-928-membw,250.419,54.5,membw_v3_streaming_moltenvk
+20261223-114058-480,Metal,粒子 65K，窗口,143.918,GB/s,1.23,1,,,,stream_v1_fixed_coverage_v2_serial_timing_v2
+20261223-114113-686,Metal,粒子 1M，窗口,68.751,GB/s,0.42,1,20261017-001155-305,194.269,35.4,stream_v1_fixed_coverage_v2_serial_timing_v2
+20261223-114128-944,Metal,粒子 4M，窗口,56.025,GB/s,37.37,0,,,,stream_v1_fixed_coverage_v2_serial_timing_v2
+20261223-114144-389,Metal,粒子 16M，窗口,62.7,GB/s,-22.35,0,,,,stream_v1_fixed_coverage_v2_serial_timing_v2
+20261223-114159-583,Metal,粒子 65K，无窗口,236.847,GB/s,0.23,1,,,,stream_v1_command_buffer_timing_v1
+20261223-114214-732,Metal,粒子 1M，无窗口,67.809,GB/s,-11.85,0,20261017-000116-161,161.361,42.0,stream_v1_command_buffer_timing_v1
+20261223-114229-934,Metal,粒子 4M，无窗口,71.875,GB/s,2.39,1,,,,stream_v1_command_buffer_timing_v1
+20261223-114245-241,Metal,粒子 16M，无窗口,71.596,GB/s,1.76,1,,,,stream_v1_command_buffer_timing_v1
+20261223-114300-571,Metal,GPU Burn 16 步,6.55,Gpix-step/s,-0.02,1,20261014-142857-806,8.48,77.2,gpu_burn_v3_fixed_steps_16_kaleidoscope_serial_timing_v2
+20261223-114315-780,Metal,GPU Burn 64 步,7.217,Gpix-step/s,-0.01,1,20261014-142943-066,9.401,76.8,gpu_burn_v3_fixed_steps_64_kaleidoscope_serial_timing_v2
+20261223-114331-039,Metal,GPU Burn 256 步,7.361,Gpix-step/s,0.25,1,20261014-035348-639,9.658,76.2,gpu_burn_v3_fixed_steps_256_kaleidoscope_serial_timing_v2
+20261223-114347-065,Metal,流体,52.299,MParticle-step/s,0.0,1,20261014-035403-949,69.352,75.4,cinematic_liquid_v2_physical_scene_v8_metal_preview_serial_timing_v2
+20261223-114349-021-metal-memsweep,Metal,显存读取,135.52,GB/s,0.0,1,20261013-182446-724-metal-memsweep,244.776,55.4,metal_memory_sweep_v1_preview
+20261223-114413-747-metal-cache,Metal,缓存诊断,320.644,ns/load,0.0,1,20261013-201629-128-metal-cache,340.717,,metal_dependent_cache_v1_preview
+20261223-114428-980,OpenGL,GPU Burn 16 步,3.941,Gpix-step/s,-0.96,1,20261013-182501-919,5.243,75.2,gpu_burn_v3_fixed_steps_16_kaleidoscope_sync_timing
+20261223-114444-249,OpenGL,GPU Burn 64 步,4.907,Gpix-step/s,0.01,1,20261013-182517-137,5.967,82.2,gpu_burn_v3_fixed_steps_64_kaleidoscope_sync_timing
+20261223-114459-535,OpenGL,GPU Burn 256 步,5.188,Gpix-step/s,0.02,1,20261013-182532-487,5.924,87.6,gpu_burn_v3_fixed_steps_256_kaleidoscope_sync_timing
+20261223-114615-238-cpu-single-performance,CPU,CPU 单线程，大核,193.302,MWork/s,0.0,0,20261017-011441-244-cpu-single-performance,216.737,89.2,cpu_mixed_v1_scheduler_managed_kept_branch_formal_r3_t15000ms_w200ms_sequence_standalone_qos_bound_v1_performance
+20261223-114615-249-cpu-single-efficiency,CPU,CPU 单线程，小核（旧后台方式）,38.272,MWork/s,0.0,1,20261017-011441-246-cpu-single-efficiency,76.322,50.1,cpu_mixed_v1_scheduler_managed_kept_branch_formal_r3_t15000ms_w200ms_sequence_standalone_qos_bound_v1_efficiency
+20261223-114615-253-cpu-multi,CPU,CPU 全核,1802.041,MWork/s,0.0,0,20261016-233709-785-cpu-multi,2436.328,74.0,cpu_mixed_v1_scheduler_managed_kept_branch_formal_r3_t15000ms_w200ms_sequence_before_percore
+20261223-115238-190-cpu-membw,CPU,CPU 内存（全核读），旧方式,115.155,GB/s,0.0,1,20261013-214534-490-cpu-membw,240.615,47.9,cpu_membw_v1_qos_bound_v1_both
+20261223-120744-304,Metal,粒子 4M，窗口,68.701,GB/s,-2.29,1,,,,stream_v1_fixed_coverage_v2_serial_timing_v2
+20261223-120814-304,Metal,粒子 16M，窗口,68.282,GB/s,-0.41,1,,,,stream_v1_fixed_coverage_v2_serial_timing_v2
+20261223-120844-071,Metal,粒子 1M，无窗口,69.135,GB/s,5.6,1,20261017-000116-161,161.361,42.8,stream_v1_command_buffer_timing_v1
+20261223-120913-879,Vulkan,粒子 65K，窗口,7.489,GB/s,-1.48,1,,,,stream_v1_fixed_coverage_v2_sync_timing_moltenvk_viewport1280x720_v1
+20261223-121720-509-cpu-single-performance,CPU,CPU 单线程，大核,192.241,MWork/s,0.0,1,20261017-011441-244-cpu-single-performance,216.737,88.7,cpu_mixed_v1_scheduler_managed_kept_branch_formal_r3_t15000ms_w200ms_sequence_standalone_qos_bound_v1_performance
+20261223-121720-513-cpu-single-efficiency,CPU,CPU 单线程，小核（新方式）,137.312,MWork/s,0.0,1,,,,cpu_mixed_v1_scheduler_managed_kept_branch_formal_r3_t15000ms_w200ms_sequence_standalone_qos_bound_v1_efficiency_foreground_e_utility_p_load_v1
+20261223-121720-516-cpu-multi,CPU,CPU 全核,1825.465,MWork/s,0.0,1,20261016-233709-785-cpu-multi,2436.328,74.9,cpu_mixed_v1_scheduler_managed_kept_branch_formal_r3_t15000ms_w200ms_sequence_before_percore
+20261223-122516-931-cpu-membw,CPU,CPU 内存（全核读），新方式,116.175,GB/s,0.0,1,,,,cpu_membw_v1_qos_bound_v1_both_foreground_e_utility_p_load_v1

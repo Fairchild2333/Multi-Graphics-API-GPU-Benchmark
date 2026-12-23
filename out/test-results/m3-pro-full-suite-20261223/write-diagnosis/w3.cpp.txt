@@ -1,0 +1,32 @@
+#include <arm_neon.h>
+#include <atomic>
+#include <chrono>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <map>
+#include <sys/mman.h>
+#include <thread>
+#include <vector>
+#include <pthread.h>
+#include <time.h>
+extern "C"{int io_init();void io_mark();void io_print(double,int);}
+using C=std::chrono::steady_clock; constexpr size_t SL=256*1024;
+static std::atomic<int> mode{0}; struct alignas(128) Ctr{std::atomic<uint64_t> b{0};}; static Ctr ctr[16]; static std::atomic<uint64_t> sink,side{0};static int K=1;
+__attribute__((noinline)) void wr(uint8_t*d,size_t n,uint64_t s){auto v=vreinterpretq_u8_u64(vdupq_n_u64(s));for(size_t i=0;i<n;i+=64){vst1q_u8(d+i,v);vst1q_u8(d+i+16,v);vst1q_u8(d+i+32,v);vst1q_u8(d+i+48,v);asm volatile("":::"memory");}}
+__attribute__((noinline)) void nt(uint8_t*d,size_t n,uint64_t s){auto v=vreinterpretq_u8_u64(vdupq_n_u64(s));for(size_t i=0;i<n;i+=64)asm volatile("stnp %q1,%q1,[%0]\n stnp %q1,%q1,[%0,#32]"::"r"(d+i),"w"(v):"memory");}
+__attribute__((noinline)) void zv(uint8_t*d,size_t n){for(size_t i=0;i<n;i+=64)asm volatile("dc zva,%0"::"r"(d+i):"memory");}
+__attribute__((noinline)) void cz(uint8_t*d,size_t n,uint64_t s){auto v=vreinterpretq_u8_u64(vdupq_n_u64(s));for(size_t i=0;i<n;i+=64){asm volatile("dc zva,%0"::"r"(d+i):"memory");vst1q_u8(d+i,v);vst1q_u8(d+i+16,v);vst1q_u8(d+i+32,v);vst1q_u8(d+i+48,v);asm volatile("":::"memory");}}
+__attribute__((noinline)) uint64_t rd(uint8_t*d,size_t n){auto a=vdupq_n_u8(0),b=a;for(size_t i=0;i<n;i+=64){a=veorq_u8(a,vld1q_u8(d+i));b=veorq_u8(b,vld1q_u8(d+i+16));a=veorq_u8(a,vld1q_u8(d+i+32));b=veorq_u8(b,vld1q_u8(d+i+48));}return vgetq_lane_u64(vreinterpretq_u64_u8(veorq_u8(a,b)),0);}
+int main(int ac,char**av){int T=atoi(av[1]);if(getenv("K"))K=atoi(getenv("K"));size_t B=size_t(atoi(av[2]))<<20;const char*seq=av[3];double sec=atof(av[4]);int e=io_init();printf("ioreport=%d threads=%d block=%zuMiB\n",e,T,B>>20);
+ uint64_t zva;asm("mrs %0,dczid_el0":"=r"(zva));printf("zva bytes=%d\n",4<<(zva&15));
+ std::vector<std::thread>t;for(int i=0;i<T;i++)t.emplace_back([=]{auto*p=(uint8_t*)mmap(0,B,3,MAP_PRIVATE|MAP_ANON,-1,0);memset(p,i+1,B);size_t c=0;uint64_t s=i;for(;;){int m=mode.load(std::memory_order_relaxed);if(m=='q')break;if(!m){std::this_thread::sleep_for(std::chrono::microseconds(200));continue;}
+  if((m=='S'||m=='P'||m=='M')&&i<K){if(m=='S'){for(int k=0;k<20000;k++)asm volatile("isb");continue;}
+   if(m=='P'){uint64_t x=s;for(int k=0;k<4000;k++){x=x*6364136223846793005ull+1442695040888963407ull;uint64_t y=*(volatile uint64_t*)(p+((x>>20)%(B/64))*64);x^=y&1;x+=y&2;}s=x;side.fetch_add(4000*64,std::memory_order_relaxed);continue;}
+   sink^=rd(p+c,SL);c=(c+SL)%B;side.fetch_add(SL,std::memory_order_relaxed);continue;}
+  if(m=='W'||m=='S'||m=='P'||m=='M')wr(p+c,SL,++s);else if(m=='0')wr(p+c,SL,0);else if(m=='N')nt(p+c,SL,++s);else if(m=='C')cz(p+c,SL,++s);else if(m=='Z')zv(p+c,SL);else sink^=rd(p+c,SL);c=(c+SL)%B;ctr[i].b.fetch_add(SL,std::memory_order_relaxed);}});
+ std::this_thread::sleep_for(std::chrono::milliseconds(1500));
+ for(const char*q=seq;*q;++q){mode=*q;std::this_thread::sleep_for(std::chrono::milliseconds(getenv("TS")?0:100));io_mark();auto t0=C::now(),l=t0;auto sum=[&]{uint64_t x=0;for(int i=0;i<T;i++)x+=ctr[i].b;return x;};uint64_t b0=sum(),lb=b0;std::map<int,int>h;uint64_t pb[16];for(int i=0;i<T;i++)pb[i]=ctr[i].b;std::string line;
+  while(std::chrono::duration<double>(C::now()-t0).count()<sec){std::this_thread::sleep_for(std::chrono::milliseconds(20));auto n=C::now();uint64_t b=sum();double r=(b-lb)/std::chrono::duration<double>(n-l).count()/1e9;h[int(r/10)*10]++;if(getenv("TS"))printf("T %.4f %c %.1f\n",clock_gettime_nsec_np(CLOCK_UPTIME_RAW)/1e9,*q,r);line+=char(r<75?'.':r<90?'o':r<115?'H':'X');l=n;lb=b;}
+  double el=std::chrono::duration<double>(l-t0).count();printf("%c avg=%.1f GB/s side-reads=%.1f GB/s 20ms-bins:",*q,(lb-b0)/el/1e9,(side.exchange(0))/el/1e9);for(auto&k:h)printf(" %d+:%d",k.first,k.second);puts("");if(*q!='R')printf("    %s\n",line.c_str());{printf("    per-thread:");for(int i=0;i<T;i++)printf(" %.1f",(ctr[i].b-pb[i])/el/1e9);puts("");}io_print(el,ac>5&&q==seq);mode=0;std::this_thread::sleep_for(std::chrono::milliseconds(getenv("TS")?0:150));}
+ mode='q';for(auto&x:t)x.join();}

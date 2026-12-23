@@ -1,0 +1,23 @@
+#include <CoreFoundation/CoreFoundation.h>
+#include <dlfcn.h>
+#include <stdio.h>
+#include <string.h>
+typedef const void* R;
+static CFDictionaryRef (*grp)(CFStringRef,CFStringRef,uint64_t,uint64_t,uint64_t);
+static R (*subs)(void*,CFMutableDictionaryRef,CFMutableDictionaryRef*,uint64_t,CFTypeRef);
+static CFDictionaryRef (*samp)(R,CFMutableDictionaryRef,CFTypeRef);
+static CFDictionaryRef (*delta)(CFDictionaryRef,CFDictionaryRef,CFTypeRef);
+static CFStringRef (*nm)(CFDictionaryRef),(*sg)(CFDictionaryRef),(*un)(CFDictionaryRef);
+static int64_t (*val)(CFDictionaryRef,int);
+static R sub; static CFMutableDictionaryRef ch; static CFDictionaryRef last;
+int io_init(void){ void*h=dlopen("/usr/lib/libIOReport.dylib",RTLD_NOW); if(!h) return -1;
+ grp=dlsym(h,"IOReportCopyChannelsInGroup");subs=dlsym(h,"IOReportCreateSubscription");samp=dlsym(h,"IOReportCreateSamples");delta=dlsym(h,"IOReportCreateSamplesDelta");nm=dlsym(h,"IOReportChannelGetChannelName");sg=dlsym(h,"IOReportChannelGetSubGroup");un=dlsym(h,"IOReportChannelGetUnitLabel");val=dlsym(h,"IOReportSimpleGetIntegerValue");
+ CFDictionaryRef c=grp(CFSTR("AMC Stats"),NULL,0,0,0); if(!c) return -2; ch=CFDictionaryCreateMutableCopy(NULL,0,c); CFMutableDictionaryRef o=NULL; sub=subs(NULL,ch,&o,0,NULL); if(!sub) return -3; last=samp(sub,ch,NULL); return last?0:-4;}
+void io_mark(void){ if(sub) last=samp(sub,ch,NULL);}
+void io_print(double s,int all){ if(!sub)return; CFDictionaryRef n=samp(sub,ch,NULL),d=delta(last,n,NULL); CFArrayRef a=CFDictionaryGetValue(d,CFSTR("IOReportChannels")); if(!a)return;
+ for(CFIndex i=0;i<CFArrayGetCount(a);++i){CFDictionaryRef c=CFArrayGetValueAtIndex(a,i);char b[128]="",g[128]="",u[32]="";if(nm(c))CFStringGetCString(nm(c),b,128,kCFStringEncodingUTF8);if(sg(c))CFStringGetCString(sg(c),g,128,kCFStringEncodingUTF8);if(un(c))CFStringGetCString(un(c),u,32,kCFStringEncodingUTF8);double v=val(c,0)/s/1e9; if(all||((strstr(b,"DCS RD")||strstr(b,"DCS WR"))&&v>1.0))printf("    %s/%s %.1f G%s/s\n",g,b,v,u);} last=n;}
+
+#include <stdlib.h>
+#ifdef LIST
+int main(){void*h=dlopen("/usr/lib/libIOReport.dylib",RTLD_NOW);CFDictionaryRef(*all)(uint64_t,uint64_t)=dlsym(h,"IOReportCopyAllChannels");CFDictionaryRef(*G)(CFDictionaryRef)=0;CFStringRef(*gg)(CFDictionaryRef)=dlsym(h,"IOReportChannelGetGroup");CFStringRef(*s)(CFDictionaryRef)=dlsym(h,"IOReportChannelGetSubGroup");CFDictionaryRef d=all(0,0);CFArrayRef a=CFDictionaryGetValue(d,CFSTR("IOReportChannels"));for(CFIndex i=0;a&&i<CFArrayGetCount(a);++i){CFDictionaryRef c=CFArrayGetValueAtIndex(a,i);char b[128]="",e[128]="";if(gg(c))CFStringGetCString(gg(c),b,128,kCFStringEncodingUTF8);if(s(c))CFStringGetCString(s(c),e,128,kCFStringEncodingUTF8);printf("%s / %s\n",b,e);}}
+#endif

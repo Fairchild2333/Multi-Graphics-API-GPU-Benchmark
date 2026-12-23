@@ -97,4 +97,5 @@ A12X也保留各自已记录的提示；覆盖完整不表示所有结果均为�
 - [11英寸A12X最新补测](../out/test-results/ipad81-budget-metal-check-20261018/report.md)
 - [M4 Pro最新单核确认](../out/test-results/m4-single-core-check-20261017/report.md)
 - [M4 Pro新版内存与粒子](../out/test-results/macos-measurement-fixes-20261016/report.md)
+- [M3 Pro全套测试及与M4 Pro对比（2026-12-23新增，未并入上方表格）](../out/test-results/m3-pro-full-suite-20261223/report.md)
 - [Watch原始结果](../out/test-results/watch-ultra-first-run-20261017/report.md)

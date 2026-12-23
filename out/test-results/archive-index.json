@@ -1,5 +1,5 @@
 {
-  "snapshotDate": "2026-10-18",
+  "snapshotDate": "2026-12-23",
   "purpose": "Verbatim benchmark-history backup; histories are not all accepted current-version scores. Simulator and control runs are separate.",
   "devices": [
     {
@@ -55,6 +55,15 @@
       "bytes": 9100,
       "sha256": "451acaa82c81d79bec3889b82c7bc6cb4c7dfc10af71dd6367f90e7c42753e0b",
       "notes": "首台Ultra一键2/2完成，单线程53.672、双核116.499 MWork/s；6条曲线126点，页面/存储已测。5.614GB/s仍为未确认内存平台的参考值。实际arm64_32，原始ARM64标签保留，导出器已修正；前台设置调整后完成，非通用防锁保证。"
+    },
+    {
+      "device": "Mac M3 Pro",
+      "deviceModel": "Mac15,6",
+      "rows": 42,
+      "path": "m3-pro-full-suite-20261223/results.json",
+      "bytes": 124736,
+      "sha256": "eedd6377d550b130a9b2066c0d12d0399da02008d373a0bc7e0b1b2d247c4847",
+      "notes": "首轮全套32项加定向重测；小核38.272为旧后台方式，新方式137.312。全核写入随内存时钟档位变化，不引用单一数值。"
     }
   ]
 }
