@@ -64,6 +64,15 @@
       "bytes": 124736,
       "sha256": "eedd6377d550b130a9b2066c0d12d0399da02008d373a0bc7e0b1b2d247c4847",
       "notes": "首轮全套32项加定向重测；小核38.272为旧后台方式，新方式137.312。全核写入随内存时钟档位变化，不引用单一数值。"
+    },
+    {
+      "device": "iPhone 18 Pro Max / A20 Pro",
+      "deviceModel": "iPhone19,7",
+      "rows": 36,
+      "path": "iphone18promax-full-suite-20261223/results.json",
+      "bytes": 93506,
+      "sha256": "6523ea1c6a178f0e115fa6c638327e28f96826a66d57cc39781ef1b9bf87d644",
+      "notes": "32项均有通过成绩；CPU253.796/155.464/1058.994，Vulkan512MiB平台109.549。只收本机记录，手机上从iPhone 13 Pro迁移的128条已在A15主历史。GLES三项受60帧限制；CPU内存两次失败后第三次通过。"
     }
   ]
 }

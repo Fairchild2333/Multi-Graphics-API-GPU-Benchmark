@@ -1,0 +1,37 @@
+id,api,workload,particles,headless,score,unit,throttle_pct,latest,a16_id,a16_score,a15_id,a15_score,workload_version
+20261223-133330-241,Metal,stream,65536,0,16.054,GB/s,-36.96,1,20261016-212124-848,7.051,20261017-193729-841,23.889,stream_v1_fixed_coverage_v2_ios_preview_serial_timing_v2
+20261223-133346-161,Metal,stream,65536,1,127.974,GB/s,2.08,1,,,20261017-193745-770,56.627,stream_v1_ios_preview_command_buffer_timing_v1
+20261223-133402-040,Metal,stream,1048576,0,50.694,GB/s,4.29,0,20261016-212156-664,25.466,20261017-193801-747,21.96,stream_v1_fixed_coverage_v2_ios_preview_serial_timing_v2
+20261223-133417-994,Metal,stream,1048576,1,98.957,GB/s,0.28,1,,,20261017-193817-837,20.974,stream_v1_ios_preview_command_buffer_timing_v1
+20261223-133433-930,Metal,stream,4194304,0,66.831,GB/s,1.61,1,20261016-212228-711,25.673,20261017-193834-120,19.227,stream_v1_fixed_coverage_v2_ios_preview_serial_timing_v2
+20261223-133449-991,Metal,stream,4194304,1,64.795,GB/s,-0.12,1,,,20261017-193850-268,19.041,stream_v1_ios_preview_command_buffer_timing_v1
+20261223-133506-389,Metal,stream,16777216,0,63.933,GB/s,-1.46,1,20261016-212301-414,25.268,20261017-193907-358,18.37,stream_v1_fixed_coverage_v2_ios_preview_serial_timing_v2
+20261223-133522-528,Metal,stream,16777216,1,64.879,GB/s,0.06,1,,,20261017-193923-957,19.15,stream_v1_ios_preview_command_buffer_timing_v1
+20261223-133538-563,Metal,gpu_burn,,0,3.268,Gpix-step/s,-0.02,1,20261016-212334-016,1.365,20261017-193939-823,1.409,gpu_burn_v3_fixed_steps_16_kaleidoscope_ios_preview_serial_timing_v2
+20261223-133554-621,Metal,gpu_burn,,0,3.771,Gpix-step/s,0.14,1,20261016-212350-099,1.531,20261017-193956-010,1.558,gpu_burn_v3_fixed_steps_64_kaleidoscope_ios_preview_serial_timing_v2
+20261223-133610-822,Metal,gpu_burn,,0,3.953,Gpix-step/s,-0.12,1,20261016-212406-668,1.269,20261017-194012-441,1.59,gpu_burn_v3_fixed_steps_256_kaleidoscope_ios_preview_serial_timing_v2
+20261223-133709-017,Metal,cinematic_liquid,320920,0,74.466,MParticle-step/s,0.0,1,20261016-212424-771,9.142,20261017-194029-128,11.451,cinematic_liquid_v2_physical_scene_v8_metal_preview_ios_preview_serial_timing_v2
+20261223-133710-379-metal-memsweep,Metal,membw,,1,106.522,GB/s,0.0,1,20261016-212427-313-metal-memsweep,40.957,20261017-194031-576-metal-memsweep,30.679,metal_memory_sweep_v1_preview_ios_preview
+20261223-133726-618,Vulkan,stream,65536,0,3.609,GB/s,-2.17,1,20261016-212445-219,2.122,20261017-192417-139,2.864,stream_v1_fixed_coverage_v2_ios_preview_sync_timing_moltenvk_viewport1280x720_v1
+20261223-133742-458,Vulkan,stream,65536,1,21.107,GB/s,-38.91,1,20261016-212501-194,3.764,20261017-192503-385,3.898,stream_v1_ios_preview_sync_timing_moltenvk
+20261223-133758-430,Vulkan,stream,1048576,0,51.965,GB/s,0.07,1,20261016-212517-195,15.218,20261017-192549-633,14.555,stream_v1_fixed_coverage_v2_ios_preview_sync_timing_moltenvk_viewport1280x720_v1
+20261223-133814-436,Vulkan,stream,1048576,1,58.885,GB/s,-5.29,1,20261016-212533-203,17.099,20261017-192635-978,14.337,stream_v1_ios_preview_sync_timing_moltenvk
+20261223-133830-489,Vulkan,stream,4194304,0,56.955,GB/s,-2.91,0,20261016-212549-272,22.833,20261017-192722-653,16.859,stream_v1_fixed_coverage_v2_ios_preview_sync_timing_moltenvk_viewport1280x720_v1
+20261223-134218-445,Vulkan,stream,4194304,1,57.002,GB/s,0.29,1,20261016-212605-300,23.928,20261017-192808-814,17.363,stream_v1_ios_preview_sync_timing_moltenvk
+20261223-134234-761,Vulkan,stream,16777216,0,60.022,GB/s,3.52,1,20261016-212622-347,24.937,20261017-192856-326,18.369,stream_v1_fixed_coverage_v2_ios_preview_sync_timing_moltenvk_viewport1280x720_v1
+20261223-134250-899,Vulkan,stream,16777216,1,60.662,GB/s,-0.52,1,20261016-212638-688,26.432,20261017-192941-927,18.505,stream_v1_ios_preview_sync_timing_moltenvk
+20261223-134306-994,Vulkan,gpu_burn,,0,1.779,Gpix-step/s,-0.02,1,20261016-212654-894,0.755,20261014-155810-196,0.844,gpu_burn_v3_fixed_steps_16_kaleidoscope_ios_preview_sync_timing_moltenvk_viewport1280x720_v1
+20261223-134323-132,Vulkan,gpu_burn,,0,3.113,Gpix-step/s,0.28,1,20261018-180653-275,1.016,20261014-155852-634,1.036,gpu_burn_v3_fixed_steps_64_kaleidoscope_ios_preview_sync_timing_moltenvk_viewport1280x720_v1
+20261223-134634-196,Vulkan,gpu_burn,,0,3.28,Gpix-step/s,-0.15,1,20261018-180709-910,1.097,20261014-154752-681,1.101,gpu_burn_v3_fixed_steps_256_kaleidoscope_ios_preview_sync_timing_moltenvk_viewport1280x720_v1
+20261223-134652-103,Vulkan,cinematic_liquid,320920,0,68.123,MParticle-step/s,0.0,1,,,,,cinematic_liquid_v2_physical_scene_v8_ios_preview_moltenvk_viewport1280x720_v1
+20261223-135036-972-membw,Vulkan,membw,,1,109.549,GB/s,0.0,1,20261018-180806-931-membw,45.044,20261017-192326-416-membw,29.803,membw_v3_streaming_ios_preview_app_budget_v1_moltenvk
+20261223-135058-140-metal-cache,Metal,gpu_cache,,1,222.96,ns/load,0.0,1,20261018-180850-475-metal-cache,379.452,20261017-194109-335-metal-cache,315.163,metal_dependent_cache_v2_preview_ios_preview
+20261223-135149-748-cpu-single-performance,CPU,cpu_single_core,,1,253.796,MWork/s,0.0,1,20261018-180942-117-cpu-single-performance,169.945,20261017-012813-905-cpu-single-performance,147.0,cpu_mixed_v1_scheduler_managed_formal_r3_t15000ms_w200ms_sequence_standalone_qos_bound_v1_performance_ios_preview
+20261223-135149-757-cpu-single-efficiency,CPU,cpu_single_core,,1,155.464,MWork/s,0.0,1,20261018-180942-121-cpu-single-efficiency,100.672,20261017-012813-917-cpu-single-efficiency,89.287,cpu_mixed_v1_scheduler_managed_formal_r3_t15000ms_w200ms_sequence_standalone_qos_bound_v1_efficiency_foreground_e_p_load_v1_ios_preview
+20261223-135149-763-cpu-multi,CPU,cpu_multi_core,,1,1058.994,MWork/s,0.0,1,20261018-180942-123-cpu-multi,721.677,20261017-012813-928-cpu-multi,634.868,cpu_mixed_v1_scheduler_managed_formal_r3_t15000ms_w200ms_sequence_before_percore_ios_preview
+20261223-140011-771,OpenGL ES 2.0,gpu_burn,,0,1.773,Gpix-step/s,-0.0,1,20261018-181243-886,1.773,20261014-014319-099,1.458,gpu_burn_es2_legacy_v1_fixed_steps_16_ios_preview_sync_timing
+20261223-140027-774,OpenGL ES 2.0,gpu_burn,,0,7.091,Gpix-step/s,-0.02,1,20261018-181259-870,7.085,20261014-014335-356,5.759,gpu_burn_es2_legacy_v1_fixed_steps_64_ios_preview_sync_timing
+20261223-140043-867,OpenGL ES 2.0,gpu_burn,,0,29.065,Gpix-step/s,3.72,1,20261018-181315-967,13.237,20261014-014351-384,15.179,gpu_burn_es2_legacy_v1_fixed_steps_256_ios_preview_sync_timing
+20261223-140532-032,Metal,stream,1048576,0,48.828,GB/s,-1.53,1,20261016-212156-664,25.466,20261017-193801-747,21.96,stream_v1_fixed_coverage_v2_ios_preview_serial_timing_v2
+20261223-140548-179,Vulkan,stream,4194304,0,61.742,GB/s,-4.99,1,20261016-212549-272,22.833,20261017-192722-653,16.859,stream_v1_fixed_coverage_v2_ios_preview_sync_timing_moltenvk_viewport1280x720_v1
+20261223-141138-971-cpu-membw,CPU,cpu_membw,,1,73.578,GB/s,0.0,1,20261018-181227-993-cpu-membw,29.77,20261014-171607-442-cpu-membw,35.178,cpu_membw_v1_ios_preview_qos_bound_v1_both_foreground_e_p_load_v1

@@ -1,0 +1,38 @@
+{
+  "finishedAt" : "2026-12-23T03:05:49Z",
+  "id" : "complete-suite-719E00FE-18BC-4CF3-9638-BB3648076485",
+  "jobs" : [
+    {
+      "error" : "",
+      "expectedRecords" : 1,
+      "finishedAt" : "2026-12-23T03:05:32Z",
+      "id" : "stream-1048576",
+      "request" : "stream?particles=1048576&vsync=0&api=metal&coverage=fixed",
+      "resultIDs" : [
+        "20261223-140532-032"
+      ],
+      "startedAt" : "2026-12-23T03:05:16Z",
+      "status" : "passed",
+      "thermalStateEnd" : 0,
+      "thermalStateStart" : 0,
+      "title" : "Metal · Particle 1048576 · Render"
+    },
+    {
+      "error" : "",
+      "expectedRecords" : 1,
+      "finishedAt" : "2026-12-23T03:05:48Z",
+      "id" : "vulkan\/stream-4194304",
+      "request" : "stream?particles=4194304&vsync=0&api=vulkan&coverage=fixed",
+      "resultIDs" : [
+        "20261223-140548-179"
+      ],
+      "startedAt" : "2026-12-23T03:05:33Z",
+      "status" : "passed",
+      "thermalStateEnd" : 0,
+      "thermalStateStart" : 0,
+      "title" : "Vulkan (MoltenVK) · Particle 4194304 · Render"
+    }
+  ],
+  "startedAt" : "2026-12-23T03:05:16Z",
+  "status" : "passed"
+}

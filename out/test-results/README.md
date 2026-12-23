@@ -16,6 +16,7 @@
 | --- | --- | ---: | --- | --- |
 | Mac M4 Pro | Mac16,8 | 171 | [最新主历史](m4-single-core-check-20261017/results-after.json) | 最新单核确认大核216.737、后台小核76.322；原169条不变，V3内存与粒子修复和诊断对照均保留。 |
 | Mac M3 Pro | Mac15,6 | 42 | [results.json](m3-pro-full-suite-20261223/results.json) | [全套测试与 M4 Pro 对比](m3-pro-full-suite-20261223/report.md)：大核192.241、小核137.312（新测法）、全核1825.465；Vulkan显存读取136.387。后台小核38.272和全核写入单值不要引用。 |
+| iPhone 18 Pro Max / A20 Pro | iPhone19,7 | 36 | [results.json](iphone18promax-full-suite-20261223/results.json) | [全套测试与 A16、A15 对比](iphone18promax-full-suite-20261223/report.md)：32项均有通过成绩；CPU 253.796/155.464/1058.994，Vulkan显存读取109.549。GLES三项受60帧限制、流体受缓存影响，不要当作GPU整体提升；CPU内存前两次失败的日志保留。 |
 | iPhone 13 Pro / A15 | iPhone14,2 | 155 | [results.json](a15-metal-confirm-20261017/phone-final/results/results.json) | Vulkan九项必补后额外一次14项Metal确认完成；31项有覆盖。Metal/Vulkan各一项纯计算波动提示保留，Metal内存30.679仍预览；原141条不变。 |
 | 12.9-inch iPad Pro / A12X | iPad8,7 | 79 | [results.json](ipad87-particle-completion-20261017/phone-final/results/results.json) | 五项Vulkan粒子新计时已补，4passed/1review（1M绘制无稳定窗口），当前31项覆盖，旧74条不变。512MiB平台56.657沿用，Metal内存仍预览，旧Metal16M提示保留。 |
 | 11-inch iPad Pro / A12X | iPad8,1 | 53 | [results.json](ipad81-budget-metal-check-20261018/phone-final/results/results.json) | 两项待办通过：Metal16M29.089、Vulkan512MiB平台56.524；83点/38校验。旧51条从归档原样恢复后追加2条，当前31项/33记录覆盖；Metal内存仍预览。 |

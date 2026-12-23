@@ -1,0 +1,161 @@
+iOS complete suite complete-suite-719E00FE-18BC-4CF3-9638-BB3648076485
+Started: 2026-12-23T03:05:16Z
+
+Thermal precheck stream-1048576: nominal after 0s cooling.
+
+=== 1/2 stream-1048576: passed ===
+=== Preview stream?particles=1048576&vsync=0&api=metal&coverage=fixed 15.0s ===
+[RenderDoc] Disabled by configuration; DLL/API initialisation and F12 capture are off.
+[Profiling] Metal serialized command-buffer timing v2 (one frame).
+Selected GPU: Apple A20 Pro GPU
+[Metal] Render target follows host layer: 1280x720
+Created particle buffer: 1048576 particles (MTLResourceStorageModeShared / Unified-memory)
+[Profiling] GPU command-buffer timestamps enabled
+[GPU Timing] Compute: 1.017 ms | Render: 8.676 ms | Total: 10.335 ms | FPS: 62 | T: 0.3 s (warm-up)
+[GPU Timing] Compute: 0.784 ms | Render: 7.296 ms | Total: 8.577 ms | FPS: 48 | T: 0.6 s (warm-up)
+[GPU Timing] Compute: 0.918 ms | Render: 7.915 ms | Total: 9.155 ms | FPS: 54 | T: 1.0 s (warm-up)
+[GPU Timing] Compute: 0.780 ms | Render: 7.920 ms | Total: 9.527 ms | FPS: 47 | T: 1.3 s (warm-up)
+[GPU Timing] Compute: 0.779 ms | Render: 8.166 ms | Total: 9.395 ms | FPS: 52 | T: 1.6 s (warm-up)
+[GPU Timing] Compute: 0.881 ms | Render: 8.424 ms | Total: 9.705 ms | FPS: 59 | T: 1.9 s (warm-up)
+[GPU Timing] Compute: 0.858 ms | Render: 7.993 ms | Total: 9.313 ms | FPS: 57 | T: 2.9 s
+[GPU Timing] Compute: 0.849 ms | Render: 8.161 ms | Total: 9.497 ms | FPS: 59 | T: 3.9 s
+[GPU Timing] Compute: 0.846 ms | Render: 8.046 ms | Total: 9.276 ms | FPS: 59 | T: 4.9 s
+[GPU Timing] Compute: 0.867 ms | Render: 8.285 ms | Total: 9.597 ms | FPS: 60 | T: 5.9 s
+[GPU Timing] Compute: 0.886 ms | Render: 7.947 ms | Total: 9.238 ms | FPS: 59 | T: 6.9 s
+[GPU Timing] Compute: 0.868 ms | Render: 8.282 ms | Total: 9.609 ms | FPS: 59 | T: 7.9 s
+[GPU Timing] Compute: 0.882 ms | Render: 8.255 ms | Total: 9.522 ms | FPS: 60 | T: 8.9 s
+[GPU Timing] Compute: 0.863 ms | Render: 8.276 ms | Total: 9.557 ms | FPS: 59 | T: 9.9 s
+[GPU Timing] Compute: 0.854 ms | Render: 8.170 ms | Total: 9.378 ms | FPS: 59 | T: 11.0 s
+[GPU Timing] Compute: 0.869 ms | Render: 8.192 ms | Total: 9.480 ms | FPS: 59 | T: 12.0 s
+[GPU Timing] Compute: 0.814 ms | Render: 8.129 ms | Total: 9.331 ms | FPS: 60 | T: 13.0 s
+[GPU Timing] Compute: 0.858 ms | Render: 8.217 ms | Total: 9.480 ms | FPS: 59 | T: 14.0 s
+[GPU Timing] Compute: 0.846 ms | Render: 8.170 ms | Total: 9.362 ms | FPS: 60 | T: 15.0 s
+
+==========================================================
+                   Benchmark Summary
+==========================================================
+Graphics API: Metal
+GPU:          Apple A20 Pro GPU
+Driver:       iOS 27.3.1
+CPU:          Apple Silicon (iPhone19,7)
+OS:           iOS 27.3.1
+System:       iOS ARM64
+Memory:       Unified-memory
+Mode:         Windowed
+Resolution:   1280x720
+Particles:    1048576 (Medium)
+Buffer:       32.0 MB  [cache-resident: reads above memory bandwidth]
+Bandwidth:    derived, assumes 40 B moved per particle; the kernel moves ~48 B (reads 32, writes back 16)
+Flights:      1
+Multi-GPU:    Off
+V-Sync:       OFF
+Duration:     13.0 s (warmup: 2.0 s, measured: 778 frames)
+
+--- GPU Timing (ms) ---
+                     Avg       Min       Max
+Compute:         0.859     0.461     2.264
+Render:          8.165     7.103     9.193
+Total GPU:       9.436     8.283    10.730
+
+--- Throughput ---
+Avg FPS:      59
+Particles:    1048576
+Working set:  32.00 MiB
+VRAM rate:   48.83 GB/s  (0.859 ms compute)
+
+--- Analysis ---
+Avg frame time:  16.730 ms
+Avg GPU time:    9.436 ms
+GPU utilisation: 56.4%
+>> Display-bound: every frame waits for the display, so the GPU is idle 43% of the time.
+   -> The score may be too low. Use a heavier test.
+
+--- Throughput Stability ---
+Windows:      13 x 1s
+Stable window: 48.37 GB/s  (CV 1.05%)
+Throughput:   early vs late mean change (drop positive) -1.5%
+>> Stable throughput window detected; no hardware frequency was measured.
+==========================================================
+
+[Results] Saved as 20261223-140532-032 -> /var/mobile/Containers/Data/Application/1D4DA5AC-030D-4831-905E-78D5AA795FE2/Documents/results/results.json
+
+Thermal precheck vulkan/stream-4194304: nominal after 0s cooling.
+
+=== 2/2 vulkan/stream-4194304: passed ===
+=== Preview stream?particles=4194304&vsync=0&api=vulkan&coverage=fixed 15.0s ===
+[iOS] Vulkan via MoltenVK -> Metal (translated)
+[RenderDoc] Disabled by configuration; DLL/API initialisation and F12 capture are off.
+Available GPUs:
+  [0] Apple A20 Pro GPU (Integrated GPU)
+Selected GPU [0]: Apple A20 Pro GPU  |  Driver: 0.2.2210
+[Vulkan] Present mode: fifo (frames follow the refresh rate)
+[Vulkan] This device offers no unsynchronised presentation; the frame rate is limited by the display.
+[Vulkan] Render extent: 1280x720
+Created particle buffer (device-local via staging): 4194304 particles
+[Profiling] Timestamp queries enabled (period = 1.0 ns/tick)
+[Profiling] Vulkan timestamp queries cannot be used (MoltenVK particles require per-frame completion timing); using synchronized wall-clock timing.
+[GPU Timing] Compute: 3.008 ms | Render: 35.382 ms | Total: 38.391 ms | FPS: 28 | T: 0.3 s (warm-up)
+[GPU Timing] Compute: 2.627 ms | Render: 33.355 ms | Total: 35.983 ms | FPS: 27 | T: 0.7 s (warm-up)
+[GPU Timing] Compute: 2.637 ms | Render: 34.350 ms | Total: 36.987 ms | FPS: 26 | T: 1.0 s (warm-up)
+[GPU Timing] Compute: 2.971 ms | Render: 37.681 ms | Total: 40.652 ms | FPS: 24 | T: 1.3 s (warm-up)
+[GPU Timing] Compute: 3.108 ms | Render: 36.213 ms | Total: 39.321 ms | FPS: 25 | T: 1.6 s (warm-up)
+[GPU Timing] Compute: 2.877 ms | Render: 35.711 ms | Total: 38.588 ms | FPS: 25 | T: 2.0 s (warm-up)
+[GPU Timing] Compute: 2.991 ms | Render: 35.479 ms | Total: 38.470 ms | FPS: 25 | T: 3.0 s
+[GPU Timing] Compute: 2.765 ms | Render: 35.476 ms | Total: 38.241 ms | FPS: 26 | T: 4.0 s
+[GPU Timing] Compute: 2.820 ms | Render: 35.720 ms | Total: 38.540 ms | FPS: 25 | T: 5.0 s
+[GPU Timing] Compute: 2.701 ms | Render: 35.482 ms | Total: 38.184 ms | FPS: 26 | T: 6.0 s
+[GPU Timing] Compute: 2.720 ms | Render: 35.835 ms | Total: 38.555 ms | FPS: 25 | T: 7.1 s
+[GPU Timing] Compute: 2.658 ms | Render: 35.397 ms | Total: 38.055 ms | FPS: 26 | T: 8.1 s
+[GPU Timing] Compute: 2.741 ms | Render: 35.665 ms | Total: 38.406 ms | FPS: 25 | T: 9.1 s
+[GPU Timing] Compute: 2.664 ms | Render: 34.220 ms | Total: 36.885 ms | FPS: 26 | T: 10.1 s
+[GPU Timing] Compute: 2.682 ms | Render: 33.541 ms | Total: 36.223 ms | FPS: 27 | T: 11.1 s
+[GPU Timing] Compute: 2.657 ms | Render: 33.526 ms | Total: 36.183 ms | FPS: 27 | T: 12.1 s
+[GPU Timing] Compute: 2.656 ms | Render: 33.756 ms | Total: 36.411 ms | FPS: 27 | T: 13.1 s
+[GPU Timing] Compute: 2.656 ms | Render: 34.202 ms | Total: 36.858 ms | FPS: 27 | T: 14.2 s
+
+==========================================================
+                   Benchmark Summary
+==========================================================
+Graphics API: Vulkan
+GPU:          Apple A20 Pro GPU
+Driver:       0.2.2210
+CPU:          Apple Silicon (iPhone19,7)
+OS:           iOS 27.3.1
+System:       iOS ARM64
+Memory:       Device-local VRAM
+Mode:         Windowed
+Resolution:   1280x720
+Particles:    4194304 (Heavy)
+Buffer:       128.0 MB
+Bandwidth:    derived, assumes 40 B moved per particle; the kernel moves ~48 B (reads 32, writes back 16)
+Flights:      2
+Multi-GPU:    Off
+V-Sync:       OFF
+Duration:     13.0 s (warmup: 2.0 s, measured: 346 frames)
+
+--- GPU Timing (ms) ---
+                     Avg       Min       Max
+Compute:         2.717     2.472     3.792
+Render:         34.807    32.486    39.208
+Total GPU:      37.524    35.075    42.241
+
+--- Throughput ---
+Avg FPS:      26
+Particles:    4194304
+Working set:  128.00 MiB
+VRAM rate:   61.74 GB/s  (2.717 ms compute)
+
+--- Analysis ---
+Avg frame time:  37.675 ms
+Avg GPU time:    37.524 ms
+GPU utilisation: 99.6%
+>> GPU-bound: GPU is the bottleneck.
+
+--- Throughput Stability ---
+Windows:      12 x 1s
+Stable window: 63.01 GB/s  (CV 0.37%)
+Throughput:   early vs late mean change (drop positive) -5.0%
+>> Stable throughput window detected; no hardware frequency was measured.
+==========================================================
+
+[Results] Saved as 20261223-140548-179 -> /var/mobile/Containers/Data/Application/1D4DA5AC-030D-4831-905E-78D5AA795FE2/Documents/results/results.json

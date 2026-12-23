@@ -1,0 +1,23 @@
+{
+  "finishedAt" : "2026-12-23T03:04:01Z",
+  "id" : "complete-suite-AA2798AC-CF7C-4217-BAE5-C423D3ABA46A",
+  "jobs" : [
+    {
+      "error" : "Expected 1 matching saved results; found 0. See log.",
+      "expectedRecords" : 1,
+      "finishedAt" : "2026-12-23T03:04:01Z",
+      "id" : "cpu_memory",
+      "request" : "gpu_benchmark --cpu-membw",
+      "resultIDs" : [
+
+      ],
+      "startedAt" : "2026-12-23T03:03:18Z",
+      "status" : "failed",
+      "thermalStateEnd" : 1,
+      "thermalStateStart" : 0,
+      "title" : "CPU Cache, Memory, Virtual Memory & Storage"
+    }
+  ],
+  "startedAt" : "2026-12-23T03:03:18Z",
+  "status" : "failed"
+}
